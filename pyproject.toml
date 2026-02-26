@@ -1,0 +1,24 @@
+[project]
+name = "example1"
+version = "0.1.0"
+description = "A demo chatbot in Python"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+]
+
+[project.scripts]
+chatbot = "chatbot.app:main"
+
+[tool.setuptools.packages.find]
+include = ["chatbot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
